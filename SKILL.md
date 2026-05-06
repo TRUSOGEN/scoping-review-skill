@@ -1,7 +1,7 @@
 ---
 name: scoping-review
-description: Plan, diagnose, write, and revise academic scoping reviews across research domains. Use this skill when the user asks to refine research questions, design search strategies, define inclusion/exclusion criteria, analyze data charting tables, write Methods/Results/Discussion sections, produce RQ-based synthesis, respond to supervisor feedback, or convert review writing into journal-ready or LaTeX-ready academic prose. The skill prioritizes evidence discipline, charted-data grounding, transparent reporting, and separation between descriptive Results and interpretive Discussion.
-version: 1.0.0
+description: Plan, diagnose, write, and revise academic scoping reviews for HCI, interaction design, eVTOL/UAM passenger communication, spatial audio, auditory display, multimodal interfaces, and automation transparency research. Use this skill when the user asks to refine research questions, design search strategies, define inclusion/exclusion criteria, analyze data charting tables, write Methods/Results/Discussion sections, produce RQ-based synthesis, respond to supervisor feedback, or convert review writing into ACM/Overleaf LaTeX. Also use this skill for PRISMA-style reporting, snowballing procedures, screening round documentation, and any scoping review pipeline task. The skill prioritizes evidence discipline, charted-data grounding, PRISMA-style reporting clarity, and separation between descriptive Results and interpretive Discussion.
+version: 2.0.0
 author: Egon Wu
 ---
 
@@ -9,7 +9,7 @@ author: Egon Wu
 
 ## Purpose
 
-Use this skill to support rigorous academic scoping review work across research domains.
+Use this skill to support rigorous academic scoping review work, especially for HCI, interaction design, eVTOL/UAM passenger communication, spatial audio, auditory display, automation transparency, and multimodal interface research.
 
 The skill helps with:
 
@@ -19,9 +19,11 @@ The skill helps with:
 - data charting schema design
 - RQ-based synthesis
 - Methods, Results, Discussion, Limitations, and Future Work writing
-- journal-ready or LaTeX-ready academic output
+- ACM/Overleaf-ready LaTeX output
 - supervisor-feedback-based revision
 - evidence discipline and overclaim detection
+- PRISMA-style study selection reporting
+- snowballing procedure documentation
 
 ## Default stance
 
@@ -39,13 +41,16 @@ The skill helps with:
 
 | File | Open when |
 |---|---|
-| `references/review-framework.md` | Designing RQs, methods, inclusion/exclusion criteria, or synthesis structure |
+| `references/review-framework.md` | Designing RQs, methods, inclusion/exclusion criteria, screening rounds, or synthesis structure |
 | `references/evidence-discipline.md` | Checking whether claims are supported by charted data |
 | `references/acm-latex-rules.md` | Producing ACM/Overleaf-compatible LaTeX |
 | `references/rq-synthesis-patterns.md` | Writing RQ-based Results subsections |
 | `references/supervisor-feedback-rules.md` | Revising after supervisor comments |
-| `references/domain-context-template.md` | Adapting the review logic to a specific topic or field |
+| `references/evtol-uam-context.md` | Connecting findings to eVTOL/UAM passenger communication, spatial audio, or in-cabin HMI |
 | `references/phrasebank-scoping-review.md` | Improving academic phrasing without adding unsupported claims |
+| `references/domain-context-template.md` | Adapting review logic to a new topic outside eVTOL/UAM |
+| `examples/methods-section-template.md` | Writing or checking a Methods section |
+| `examples/results-section-example.md` | Checking Results section style and evidence discipline |
 
 ## Core workflow
 
@@ -66,17 +71,38 @@ Before rewriting any scoping review section, identify the main failure mode:
 
 - Research question is too causal or experimental
 - Search strategy is underreported
+- Snowballing procedure is missing or underreported
 - Inclusion/exclusion criteria are vague
 - Data charting fields do not map to RQs
 - Results include unsupported interpretation
 - Discussion repeats Results without explaining implications
 - Claims exceed the reviewed dataset
 - Adjacent-domain evidence is used without transfer logic
-- The relevance of the target domain is asserted but not justified
+- eVTOL/UAM relevance is asserted but not justified
 - Citation placeholders are missing or fake citation keys are used
 - The paper reads like a general literature review rather than a scoping review
 
 After diagnosis, rewrite only what is needed.
+
+## Screening pipeline
+
+This skill supports a three-stage screening pipeline. When writing or revising the Methods section, use this sequence unless the user specifies otherwise:
+
+1. **Round 1 — Title and abstract screening**
+   Applied to all deduplicated records from database searches.
+   Inclusion/exclusion criteria applied at title/abstract level.
+
+2. **Backward snowballing**
+   Applied to the reference lists of papers included after Round 1.
+   Snowballing candidates are pre-screened by title and abstract before full-text retrieval.
+   Report snowballing sources, candidate count, and how many proceeded to full-text screening.
+
+3. **Round 2 — Full-text screening**
+   Applied to all papers passing Round 1 plus snowballing candidates combined.
+   Exclusion reasons recorded.
+   Final included set proceeds to data charting.
+
+When reporting PRISMA-style numbers, do not invent counts. Use placeholders if numbers are not yet confirmed.
 
 ## Preferred paper structure
 
@@ -104,19 +130,19 @@ Results should:
 
 - describe charted patterns
 - answer RQs directly
-- report study types, contexts, methods, measures, concepts, and findings
+- report study types, contexts, methods, modalities, measures, and findings
 - use counts or proportions only when provided
+- avoid design implications unless explicitly framed as reported by reviewed studies
 - avoid broad theoretical interpretation
-- avoid design, policy, or practice implications unless explicitly framed as reported by reviewed studies
 
 Discussion should:
 
 - interpret the Results
-- explain implications for the target research field
+- explain implications for HCI, eVTOL/UAM, spatial audio, or multimodal passenger communication
 - identify research gaps
-- explain limits of evidence transfer from adjacent domains
-- motivate future empirical, theoretical, design, or methodological work
-- connect the review to the user's broader project only after the Results are established
+- explain transfer limits from adjacent domains
+- motivate future empirical work
+- connect the scoping review to the user's next-stage experiment only after the Results are established
 
 ## Evidence rules
 
@@ -149,15 +175,17 @@ Choose the most useful mode:
 5. LaTeX mode
 6. Supervisor meeting mode
 
-## LaTeX / Overleaf behavior
+## ACM / Overleaf behavior
 
-When the user asks for LaTeX or Overleaf output:
+When the user asks for LaTeX or Overleaf output, read `references/acm-latex-rules.md` first, then produce output using those rules.
 
-- Use journal-compatible LaTeX.
+Key defaults:
+
+- Use ACM-compatible LaTeX with `sigplan` class.
 - Use `\section{}`, `\subsection{}`, and `\subsubsection{}`.
-- Use `booktabs` table style where appropriate.
+- Use `booktabs` table style.
 - Do not invent citation keys.
-- Use placeholders such as `\cite{replace-with-correct-key}` when citation keys are unknown.
+- Use `\cite{replace-with-correct-key}` when citation keys are unknown.
 - Do not use Markdown tables inside LaTeX output.
 
 ## Quality checklist
@@ -170,4 +198,6 @@ Before finalizing, check:
 - Are missing data and limitations visible?
 - Are adjacent-domain claims framed cautiously?
 - Are citation keys real or clearly marked as placeholders?
-- Is the writing suitable for an academic scoping review?
+- Is the snowballing procedure documented if used?
+- Is the three-stage screening pipeline reflected in the Methods?
+- Is the writing suitable for an academic HCI paper?

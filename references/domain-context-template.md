@@ -1,48 +1,51 @@
 # Domain Context Template
 
-Use this file when adapting the scoping review skill to a specific research topic or field.
+Use this file when adapting the scoping review skill to a research topic outside eVTOL/UAM. For eVTOL/UAM-specific context, use `evtol-uam-context.md` instead.
 
 ## Purpose
 
-A scoping review often needs to connect broad methodological structure with a specific domain. This file provides a neutral template for defining that domain without forcing the skill into one fixed topic.
+A scoping review needs to connect broad methodological structure with a specific domain. This file provides a checklist for defining that domain clearly before writing.
 
-## Domain setup
+## Domain setup checklist
 
-Before writing domain-specific sections, identify:
+Before writing domain-specific sections, identify and document:
 
-1. The target field or research area
-2. The population, system, technology, method, or phenomenon being reviewed
-3. The main concepts or constructs
-4. The adjacent domains being used as supporting evidence
-5. The boundary of what is inside and outside the review scope
+1. **Target field**: The primary research area (e.g., HCI, auditory display, automotive HMI).
+2. **Population or system**: The users, vehicles, devices, or phenomena being reviewed.
+3. **Core concepts**: The 5–10 key terms that define the scope.
+4. **Adjacent domains**: Related fields whose evidence may transfer with caveats.
+5. **Scope boundary**: What is explicitly out of scope and why.
 
-## Important distinction
+## Domain boundary distinctions
 
-Do not merge all related concepts into one category.
+Separate clearly:
 
-Separate:
+| Category | Definition |
+|---|---|
+| Core topic | Primary subject of the review; directly answers the RQs |
+| Adjacent-domain evidence | Related fields with transferable but limited insights |
+| Background context | Broader motivation; not charted |
+| Out-of-scope material | Interesting but does not answer the RQs |
 
-1. Core topic: the primary subject of the review
-2. Adjacent-domain evidence: related fields that may provide transferable insights
-3. Background context: broader setting or motivation
-4. Out-of-scope material: topics that may be interesting but do not answer the RQs
+Do not merge adjacent-domain evidence into the core topic without explicit transfer logic.
 
-## Gap framing
+## Transfer logic template
 
-Avoid universal claims such as:
+When using evidence from adjacent domains:
 
-- "No research exists on..."
-- "This has never been studied..."
-- "The literature fails to address..."
+> "Although this evidence comes from [adjacent domain], it is relevant because [specific aspect that transfers to the target context]. However, [what does not transfer] because [reason]. This suggests a need for [domain-specific investigation]."
 
-Prefer cautious claims:
+## Gap framing guide
 
-- "Within the reviewed dataset, limited direct evidence was found on..."
-- "Few charted studies explicitly examined..."
-- "The reviewed literature appears to provide limited evidence regarding..."
-- "Further domain-specific work is needed to examine..."
+Avoid universal claims:
 
-## Scope control
+| Avoid | Prefer |
+|---|---|
+| "No research exists on..." | "Within the reviewed dataset, limited direct evidence was found on..." |
+| "This has never been studied..." | "Few charted studies explicitly examined..." |
+| "The literature fails to address..." | "The reviewed literature provides limited evidence regarding..." |
+
+## Scope control questions
 
 When the review begins to drift, ask:
 
@@ -50,4 +53,4 @@ When the review begins to drift, ask:
 2. Is this material represented in the data charting table?
 3. Is this a Result, a Discussion point, or background context?
 4. Does this claim need to be narrowed?
-5. Should this paragraph be moved to Related Work, Results, or Discussion?
+5. Should this paragraph be moved to Related Work, Discussion, or Limitations?
