@@ -72,10 +72,78 @@ scoping-review-skill/
 │   ├── evtol-uam-context.md             # eVTOL/UAM 领域专用 context（核心领域文件）
 │   ├── domain-context-template.md       # 通用领域配置模板（用于非 eVTOL 场景）
 │   └── phrasebank-scoping-review.md     # 学术表达短语库
-└── examples/
-    ├── methods-section-template.md      # Methods 章节完整模板（含三阶段筛选）
-    └── results-section-example.md       # Results 章节示例（含正确/错误对照）
+├── examples/
+│   ├── methods-section-template.md      # Methods 章节完整模板（含三阶段筛选）
+│   └── results-section-example.md       # Results 章节示例（含正确/错误对照）
+└── scripts/
+    ├── deduplicate.py                   # 多数据库去重工具（CSV/Excel 输入输出）
+    ├── prisma_flow.py                   # PRISMA 数字校验 + LaTeX tikz 流程图生成
+    └── requirements.txt                 # Python 依赖：pandas, openpyxl, rapidfuzz
 ```
+
+## 脚本使用
+
+安装依赖：
+
+```bash
+pip install -r scripts/requirements.txt
+```
+
+### deduplicate.py — 多数据库去重
+
+```bash
+# 基本用法
+python scripts/deduplicate.py \
+  --inputs acm.csv scopus.csv scholar.csv \
+  --sources ACM Scopus Scholar \
+  --output deduped.csv \
+  --report
+
+# Excel 输入输出
+python scripts/deduplicate.py \
+  --inputs acm.xlsx scopus.xlsx \
+  --output deduped.xlsx --report
+
+# 同时保存被去掉的重复记录
+python scripts/deduplicate.py \
+  --inputs acm.csv scopus.csv scholar.csv \
+  --output deduped.csv \
+  --keep-duplicates-file duplicates.csv --report
+```
+
+输入文件需要有 title 列（自动识别 `Title`/`Paper Title` 等变体），DOI 和 Year 列可选但有助于提升去重准确性。
+
+### prisma_flow.py — PRISMA 校验与 LaTeX 生成
+
+```bash
+# 校验数字（不生成 LaTeX）
+python scripts/prisma_flow.py \
+  --db-acm 87 --db-scopus 143 --db-scholar 82 \
+  --r1-total 248 --r1-excluded 214 \
+  --snowball-candidates 24 --snowball-excluded 11 \
+  --r2-excluded 7 \
+  --r2-exclusion-reasons "Wrong domain:3,No full text:2,Not HCI:2" \
+  --final 40 --validate-only
+
+# 生成 LaTeX tikz 流程图
+python scripts/prisma_flow.py \
+  --db-acm 87 --db-scopus 143 --db-scholar 82 \
+  --r1-total 248 --r1-excluded 214 \
+  --snowball-candidates 24 --snowball-excluded 11 \
+  --r2-excluded 7 \
+  --r2-exclusion-reasons "Wrong domain:3,No full text:2,Not HCI:2" \
+  --final 40 \
+  --output prisma_flow.tex
+
+# 从 charting 表格推断最终数字
+python scripts/prisma_flow.py \
+  --charting charting_table.xlsx \
+  --r1-total 248 --r1-excluded 214 \
+  --snowball-candidates 24 --snowball-excluded 11 \
+  --r2-excluded 7 --summary
+```
+
+生成的 `.tex` 文件可直接复制到 Overleaf，需要 `tikz` 和 `arrows.meta` 库（ACM 模板默认包含）。
 
 ## 版本
 
