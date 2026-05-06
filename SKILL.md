@@ -1,66 +1,86 @@
 ---
-name: scoping-review-skill
-description: Support academic scoping review writing and analysis for HCI, interaction design, eVTOL, UAM, spatial audio, auditory display, and multimodal interface research. Use this skill when the user asks to structure, write, revise, or analyze a scoping review, literature review, data charting table, research questions, ACM paper section, Overleaf LaTeX section, PRISMA-style method, or RQ-based synthesis. Do not use this skill for generic essay writing, unsupported literature claims, or non-academic marketing content.
+name: scoping-review
+description: Plan, diagnose, write, and revise academic scoping reviews across research domains. Use this skill when the user asks to refine research questions, design search strategies, define inclusion/exclusion criteria, analyze data charting tables, write Methods/Results/Discussion sections, produce RQ-based synthesis, respond to supervisor feedback, or convert review writing into journal-ready or LaTeX-ready academic prose. The skill prioritizes evidence discipline, charted-data grounding, transparent reporting, and separation between descriptive Results and interpretive Discussion.
+version: 1.0.0
+author: Egon Wu
 ---
 
 # Scoping Review Skill
 
 ## Purpose
 
-Use this skill to support rigorous academic scoping review work.
+Use this skill to support rigorous academic scoping review work across research domains.
 
-The skill is designed for scoping reviews in HCI, interaction design, transport HMI, eVTOL/UAM passenger experience, spatial audio, auditory display, automation transparency, multimodal interfaces, and related research areas.
+The skill helps with:
 
-The skill helps produce:
-- Research question refinement
-- Search strategy documentation
-- Inclusion and exclusion criteria
-- Data charting schema
-- Descriptive synthesis
-- RQ-based Results sections
-- Discussion sections
-- Limitations
-- Future work
-- ACM / Overleaf-ready LaTeX sections
-- Academic tables and captions
+- research question refinement
+- search strategy documentation
+- inclusion and exclusion criteria
+- data charting schema design
+- RQ-based synthesis
+- Methods, Results, Discussion, Limitations, and Future Work writing
+- journal-ready or LaTeX-ready academic output
+- supervisor-feedback-based revision
+- evidence discipline and overclaim detection
 
-## Core Principle
+## Default stance
 
-Do not invent evidence.
+- A scoping review maps a research field; it does not prove a causal hypothesis.
+- The charted data is the primary evidence base.
+- Results should describe what the reviewed studies report.
+- Discussion should interpret what those patterns mean.
+- Do not invent study counts, search dates, databases, citations, findings, participant numbers, or PRISMA numbers.
+- Do not hide weak evidence behind polished academic language.
+- If evidence is missing, mark it as missing rather than filling it in.
+- If the user's draft mixes Results and Discussion, separate them before polishing prose.
+- If the user's claims exceed the reviewed dataset, narrow the claim rather than strengthening the wording.
 
-When writing or revising a scoping review, distinguish clearly between:
+## When to open extra files
 
-1. What the charted data directly shows
-2. What the reviewed papers explicitly argue
-3. What can be cautiously interpreted
-4. What remains uncertain or underexplored
+| File | Open when |
+|---|---|
+| `references/review-framework.md` | Designing RQs, methods, inclusion/exclusion criteria, or synthesis structure |
+| `references/evidence-discipline.md` | Checking whether claims are supported by charted data |
+| `references/acm-latex-rules.md` | Producing ACM/Overleaf-compatible LaTeX |
+| `references/rq-synthesis-patterns.md` | Writing RQ-based Results subsections |
+| `references/supervisor-feedback-rules.md` | Revising after supervisor comments |
+| `references/domain-context-template.md` | Adapting the review logic to a specific topic or field |
+| `references/phrasebank-scoping-review.md` | Improving academic phrasing without adding unsupported claims |
 
-If the available data does not support a claim, either remove the claim or mark it as a gap, limitation, or hypothesis.
+## Core workflow
 
-## Preferred Review Framework
+Before writing or revising, follow this workflow:
 
-When relevant, structure the scoping review using the Arksey and O'Malley scoping review framework:
+1. Identify the review purpose and paper type.
+2. Identify the research questions.
+3. Check whether the available data charting fields map to the RQs.
+4. Diagnose the main problem in the draft.
+5. Separate descriptive Results from interpretive Discussion.
+6. Ground every claim in charted data, provided notes, or clearly marked interpretation.
+7. Use cautious academic language.
+8. Output in the user's requested format: prose, outline, table, or LaTeX.
 
-1. Identify the research question
-2. Identify relevant studies
-3. Select studies
-4. Chart the data
-5. Collate, summarize, and report the results
+## Diagnosis before rewriting
 
-When reporting the study selection process, follow PRISMA-style clarity where possible:
-- Database searched
-- Search date or search period
-- Search strings
-- Initial records
-- Screening criteria
-- Exclusion reasons
-- Final included studies
+Before rewriting any scoping review section, identify the main failure mode:
 
-Do not fabricate PRISMA numbers. Use placeholders when numbers are missing.
+- Research question is too causal or experimental
+- Search strategy is underreported
+- Inclusion/exclusion criteria are vague
+- Data charting fields do not map to RQs
+- Results include unsupported interpretation
+- Discussion repeats Results without explaining implications
+- Claims exceed the reviewed dataset
+- Adjacent-domain evidence is used without transfer logic
+- The relevance of the target domain is asserted but not justified
+- Citation placeholders are missing or fake citation keys are used
+- The paper reads like a general literature review rather than a scoping review
 
-## Preferred Paper Structure
+After diagnosis, rewrite only what is needed.
 
-When the user asks for a scoping review paper, use this structure unless the user gives another one:
+## Preferred paper structure
+
+Unless the user provides another structure, use:
 
 1. Title
 2. Keywords
@@ -78,188 +98,76 @@ When the user asks for a scoping review paper, use this structure unless the use
 11. Conclusion
 12. References
 
-For the user's current research context, the Results section should primarily summarize data and reporting patterns. Interpretation and implications should be moved to the Discussion section.
+## Results vs Discussion rule
 
-## User's Likely Research Context
+Results should:
 
-The user's current research focuses on passenger communication in eVTOL / UAM contexts, especially the use of 3D spatial audio and non-visual or multimodal cues to communicate intent changes, automation state, or flight plan deviations.
+- describe charted patterns
+- answer RQs directly
+- report study types, contexts, methods, measures, concepts, and findings
+- use counts or proportions only when provided
+- avoid broad theoretical interpretation
+- avoid design, policy, or practice implications unless explicitly framed as reported by reviewed studies
 
-Common concepts include:
-- eVTOL
-- Urban Air Mobility
-- UAM
-- Advanced Air Mobility
-- Air taxi
-- Passenger communication
-- In-cabin interface
-- Spatial audio
-- 3D audio
-- Auditory display
-- Sonification
-- Multimodal interface
-- Automation transparency
-- Trust
-- Situation awareness
-- Perceived safety
-- Intent change
-- Rerouting
-- Holding
-- Aborted landing
-- Cabin noise
+Discussion should:
 
-Use this context only when relevant. Do not force it into unrelated tasks.
+- interpret the Results
+- explain implications for the target research field
+- identify research gaps
+- explain limits of evidence transfer from adjacent domains
+- motivate future empirical, theoretical, design, or methodological work
+- connect the review to the user's broader project only after the Results are established
 
-## Data Charting Analysis Rules
+## Evidence rules
 
-When the user provides a data charting table, spreadsheet, notes, or coded paper summaries:
+Allowed claim types:
 
-1. Treat the charted data as the primary evidence base.
-2. Identify columns and field meanings before writing analysis.
-3. Group findings by research question.
-4. Report descriptive patterns before interpretation.
-5. Avoid claiming prevalence unless counts or proportions are available.
-6. If counts are available, report them cautiously.
-7. If coding is inconsistent or missing, flag the limitation.
-8. Do not infer study findings beyond the charted notes.
-9. Do not cite papers that are not present in the provided dataset.
-10. Use cautious phrasing when evidence is sparse.
+1. Directly supported by charted data
+2. Directly supported by provided paper notes
+3. Clearly marked as interpretation
+4. Clearly marked as a limitation or gap
+5. Clearly marked as future work
 
-Useful cautious phrases:
-- "The charted studies suggest..."
-- "Within the reviewed dataset..."
-- "A recurring pattern is..."
-- "Only a small number of studies explicitly address..."
-- "The evidence base appears limited with respect to..."
-- "This should be interpreted cautiously because..."
+Not allowed:
 
-Avoid overclaiming phrases:
-- "This proves..."
-- "All studies show..."
-- "The literature clearly confirms..."
-- "There is no research on..."
-- "This is the first study..." unless verified.
+- invented study counts
+- invented PRISMA numbers
+- invented databases or search dates
+- invented citation keys
+- invented paper findings
+- universal gap claims not supported by the dataset
+- claims that imply causal evidence when only mapping evidence is available
 
-## Results Section Rules
+## Output modes
 
-The Results section should answer the research questions descriptively.
+Choose the most useful mode:
 
-Do:
-- Summarize what types of studies were found
-- Report study contexts, methods, interface types, audio types, measures, and findings
-- Organize by RQ
-- Use tables where helpful
-- Separate patterns from implications
+1. Diagnostic mode
+2. Rewrite mode
+3. Planning mode
+4. Data synthesis mode
+5. LaTeX mode
+6. Supervisor meeting mode
 
-Do not:
-- Over-discuss theory
-- Make design recommendations too early
-- Claim causality unless the reviewed studies support it
-- Add unsupported external claims
+## LaTeX / Overleaf behavior
 
-## Discussion Section Rules
+When the user asks for LaTeX or Overleaf output:
 
-The Discussion section should interpret the Results.
+- Use journal-compatible LaTeX.
+- Use `\section{}`, `\subsection{}`, and `\subsubsection{}`.
+- Use `booktabs` table style where appropriate.
+- Do not invent citation keys.
+- Use placeholders such as `\cite{replace-with-correct-key}` when citation keys are unknown.
+- Do not use Markdown tables inside LaTeX output.
 
-It may include:
-- What the findings mean for HCI and eVTOL/UAM passenger communication
-- How spatial audio or auditory display research transfers from adjacent domains
-- Design implications
-- Research gaps
-- Methodological limitations in the reviewed literature
-- Implications for the user's Stage 2 experiment
+## Quality checklist
 
-Keep discussion claims grounded in Results.
+Before finalizing, check:
 
-## ACM / Overleaf LaTeX Rules
-
-When the user asks for Overleaf or ACM format, output LaTeX-compatible text.
-
-The user's common ACM setup may include:
-
-\documentclass[sigplan,screen,nonacm]{acmart}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{ragged2e}
-\usepackage{float}
-
-Use:
-- \section{}
-- \subsection{}
-- \begin{table}
-- \caption{}
-- \label{}
-- \begin{tabular}{}
-- \toprule
-- \midrule
-- \bottomrule
-
-Avoid:
-- Markdown tables inside LaTeX output
-- Unsupported packages unless necessary
-- Very wide tables without suggesting resizing or column simplification
-- Fake citation keys
-
-When citation keys are unknown, use placeholders such as:
-- \cite{AuthorYear}
-- [citation needed]
-- \cite{replace-with-correct-key}
-
-## Search Strategy Support
-
-When helping write search strategy sections, include:
-- Databases
-- Search period
-- Search strings
-- Inclusion criteria
-- Exclusion criteria
-- Screening process
-- Snowballing process if used
-- Final dataset size if provided
-
-Do not invent search dates, databases, or final study counts.
-
-## Research Question Support
-
-Good scoping review RQs should be:
-- Descriptive rather than causal
-- Mappable to charted fields
-- Broad enough to cover heterogeneous studies
-- Specific enough to guide synthesis
-
-Prefer RQ wording such as:
-- What types of audio or multimodal cues have been used to communicate system state, intent, or warnings?
-- What interaction contexts and study methods are used to evaluate these cues?
-- What outcomes or user experience measures are reported?
-- What gaps remain for eVTOL/UAM passenger communication?
-
-## Output Modes
-
-When responding, choose the most useful output mode:
-
-1. Diagnostic mode:
-   - Identify problems in structure, logic, evidence, or scope.
-
-2. Rewrite mode:
-   - Produce a revised academic section.
-
-3. Planning mode:
-   - Produce an outline, table plan, or writing roadmap.
-
-4. LaTeX mode:
-   - Produce Overleaf-ready LaTeX.
-
-5. Data synthesis mode:
-   - Summarize charted evidence by RQ.
-
-## Quality Checklist
-
-Before finalizing output, check:
-
-- Is every claim supported by provided data or clearly framed as interpretation?
 - Are Results and Discussion separated?
-- Are RQs directly answered?
-- Are terms used consistently?
-- Is the scope clear?
-- Are unsupported claims removed?
-- Are limitations acknowledged?
-- Is the writing suitable for an academic HCI paper?
+- Does each RQ have a corresponding synthesis?
+- Are all claims grounded?
+- Are missing data and limitations visible?
+- Are adjacent-domain claims framed cautiously?
+- Are citation keys real or clearly marked as placeholders?
+- Is the writing suitable for an academic scoping review?
