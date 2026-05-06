@@ -75,5 +75,110 @@ scoping-review-skill/
 │   ├── domain-context-template.md
 │   └── phrasebank-scoping-review.md
 ├── examples/
+│   ├── methods-section-template.md
+│   └── results-section-example.md
 ├── scripts/
 └── assets/
+```
+
+## reference 文件说明
+
+| 文件 | 用途 |
+|---|---|
+| `references/review-framework.md` | scoping review framework、methods 和 synthesis structure |
+| `references/evidence-discipline.md` | grounded claims 和 avoiding unsupported evidence 的规则 |
+| `references/acm-latex-rules.md` | LaTeX / Overleaf / ACM-compatible formatting 指南 |
+| `references/rq-synthesis-patterns.md` | RQ-based Results section 的写作模式 |
+| `references/supervisor-feedback-rules.md` | 根据 supervisor / reviewer comments 修改文章的规则 |
+| `references/domain-context-template.md` | 将 skill 适配到不同研究领域的通用模板 |
+| `references/phrasebank-scoping-review.md` | 谨慎、稳妥的 scoping review academic phrasing |
+
+## 示例 Prompt
+
+### 诊断文章结构
+
+```text
+Use $scoping-review.
+
+Diagnose this scoping review draft. Focus on whether the research questions are suitable for a scoping review, whether the Results section over-interprets the data, and whether the Discussion is clearly separated from descriptive findings.
+```
+
+### 分析 data charting table
+
+```text
+Use $scoping-review.
+
+Analyze this data charting table and produce an RQ-based descriptive synthesis. Do not infer beyond the charted fields. Flag missing or inconsistent coding.
+```
+
+### 重写 Results
+
+```text
+Use $scoping-review.
+
+Rewrite the Results section so it only reports descriptive patterns from the charted data. Move interpretation, implications, and recommendations into Discussion.
+```
+
+### 转换为 LaTeX
+
+```text
+Use $scoping-review.
+
+Convert this Methods and Results draft into LaTeX-ready academic prose. Use section and subsection commands. Do not invent citation keys.
+```
+
+## 安装方法
+
+把这个 repository clone 或复制到你的 agent skills 文件夹。
+
+示例：
+
+```bash
+mkdir -p ~/.agents/skills
+git clone https://github.com/YOUR-USERNAME/scoping-review-skill.git ~/.agents/skills/scoping-review
+```
+
+然后重启你的 agent 环境，并检查 skill 是否出现在 skills list 中。
+
+## 本地开发与同步
+
+每次修改 skill 后，可以同步到本地 agent skills 目录：
+
+```bash
+rm -rf ~/.agents/skills/scoping-review
+cp -R "/path/to/scoping-review-skill" ~/.agents/skills/scoping-review
+```
+
+如果你的 Codex 同时使用 `~/.codex/skills`，也同步一份：
+
+```bash
+rm -rf ~/.codex/skills/scoping-review
+mkdir -p ~/.codex/skills
+cp -R "/path/to/scoping-review-skill" ~/.codex/skills/scoping-review
+```
+
+## 推荐测试 Prompt
+
+```text
+Use $scoping-review.
+
+Create a diagnostic checklist for a generic academic scoping review.
+
+Focus on:
+1. Whether the RQs are suitable for a scoping review
+2. Whether Results and Discussion are separated
+3. Whether data charting fields support the Results structure
+4. Whether adjacent-domain evidence is properly justified
+
+Do not mention any specific research domain unless I provide one.
+```
+
+## 当前状态
+
+Version: 1.0.0  
+Scope: General academic scoping review support  
+Type: Instruction-only skill  
+
+## License
+
+MIT
