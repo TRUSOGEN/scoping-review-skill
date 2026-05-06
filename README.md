@@ -23,11 +23,14 @@
 
 ## 自动脚本功能
 
-这个 skill 包含两个 Python 脚本，**Claude 会自动调用**，不需要你手动运行任何命令。
+这个 skill 包含两个 Python 脚本，支持两种调用方式：
+
+- **Claude 网页版**：自动在云端执行，无需本地 Python 环境，上传文件或说出数字即可。
+- **Claude Code / Codex**：脚本在本地执行，需提前安装依赖（见下方"本地手动跑"一节）。
 
 ### deduplicate.py — 多数据库去重
 
-**触发方式**：把 ACM、Scopus、Google Scholar 等数据库导出的 CSV 或 Excel 文件上传给 Claude，说"帮我去重"，Claude 会自动运行脚本并返回结果。
+**触发方式**：把 ACM、Scopus、Google Scholar 等数据库导出的 CSV 或 Excel 文件上传给 Claude（网页版），说"帮我去重"，Claude 会在云端自动运行脚本并返回结果；在 Claude Code 中同样支持，脚本在本地执行。
 
 支持格式：`.csv` / `.xlsx`
 支持来源：任意数量的数据库，列名自动识别（Title/DOI/Year 等变体均可）
@@ -35,7 +38,7 @@
 
 ### prisma_flow.py — PRISMA 校验与流程图
 
-**触发方式**：告诉 Claude 你的筛选数字（Round 1 多少条、snowballing 多少条、最终多少篇），Claude 自动校验数字是否一致，并生成可直接贴入 Overleaf 的 LaTeX tikz 流程图。
+**触发方式**：告诉 Claude（网页版或 Claude Code）你的筛选数字（Round 1 多少条、snowballing 多少条、最终多少篇），Claude 自动校验数字是否一致，并生成可直接贴入 Overleaf 的 LaTeX tikz 流程图。
 
 输入：各阶段筛选数字（可以直接说，不需要格式）
 输出：
