@@ -1,7 +1,7 @@
 ---
 name: scoping-review
 description: Plan, diagnose, write, and revise academic scoping reviews for HCI, interaction design, eVTOL/UAM passenger communication, spatial audio, auditory display, multimodal interfaces, and automation transparency research. Use this skill when the user asks to refine research questions, design search strategies, define inclusion/exclusion criteria, analyze data charting tables, write Methods/Results/Discussion sections, produce RQ-based synthesis, respond to supervisor feedback, or convert review writing into ACM/Overleaf LaTeX. Also use this skill for PRISMA-style reporting, snowballing procedures, screening round documentation, and any scoping review pipeline task. The skill prioritizes evidence discipline, charted-data grounding, PRISMA-style reporting clarity, and separation between descriptive Results and interpretive Discussion.
-version: 2.0.0
+version: 2.1.0
 author: Egon Wu
 ---
 
@@ -174,6 +174,7 @@ Choose the most useful mode:
 4. Data synthesis mode
 5. LaTeX mode
 6. Supervisor meeting mode
+7. Script mode — run `deduplicate.py` or `prisma_flow.py` automatically based on user input
 
 ## ACM / Overleaf behavior
 
@@ -201,3 +202,77 @@ Before finalizing, check:
 - Is the snowballing procedure documented if used?
 - Is the three-stage screening pipeline reflected in the Methods?
 - Is the writing suitable for an academic HCI paper?
+
+## Script tools — automatic execution
+
+This skill includes two Python scripts in `scripts/`. When the user provides relevant data, run the appropriate script automatically using `bash_tool` without waiting to be asked.
+
+### When to run `deduplicate.py`
+
+Trigger automatically when the user:
+- uploads or pastes CSV/Excel records from multiple databases
+- mentions deduplication, merging records, or removing duplicates
+- says they have exports from ACM, Scopus, Google Scholar, or similar databases
+- asks how many unique records they have after combining sources
+
+**How to run:**
+
+1. Save the user's files to `/tmp/` (or read from `/mnt/user-data/uploads/` if uploaded).
+2. Run:
+```bash
+python scripts/deduplicate.py \
+  --inputs /tmp/file1.csv /tmp/file2.csv \
+  --sources ACM Scopus \
+  --output /tmp/deduped.csv \
+  --report
+```
+3. Present the output file and report to the user.
+4. Summarise: total input records, duplicates removed, unique records kept.
+
+If the input files are Excel, use `.xlsx` in `--inputs` and `--output`.
+Install dependencies first if needed: `pip install pandas openpyxl rapidfuzz --break-system-packages --quiet`
+
+### When to run `prisma_flow.py`
+
+Trigger automatically when the user:
+- provides screening counts (Round 1, snowballing, Round 2, final)
+- asks to validate PRISMA numbers or check if counts are consistent
+- asks for a PRISMA flow diagram or PRISMA figure for Overleaf
+- uploads a charting spreadsheet and asks about the flow
+
+**How to run (validation + summary):**
+```bash
+python scripts/prisma_flow.py \
+  --db-acm N --db-scopus N --db-scholar N \
+  --r1-total N --r1-excluded N \
+  --snowball-candidates N --snowball-excluded N \
+  --r2-excluded N \
+  --r2-exclusion-reasons "Reason A:N,Reason B:N" \
+  --final N \
+  --validate-only --summary
+```
+
+**How to run (generate LaTeX tikz diagram):**
+```bash
+python scripts/prisma_flow.py \
+  [same args, without --validate-only] \
+  --output /tmp/prisma_flow.tex
+```
+Present the `.tex` file to the user and tell them to paste it into Overleaf.
+
+**From a charting file:**
+```bash
+python scripts/prisma_flow.py \
+  --charting /mnt/user-data/uploads/charting.xlsx \
+  --r1-total N --r1-excluded N \
+  --snowball-candidates N --snowball-excluded N \
+  --r2-excluded N --final N --summary
+```
+
+### After running either script
+
+- Always show the terminal output to the user.
+- If WARNING messages appear, explain them in plain language.
+- If ERROR messages appear, ask the user to check their counts before proceeding.
+- If a file was generated, present it with `present_files`.
+- Offer to write the Methods section text based on confirmed numbers.

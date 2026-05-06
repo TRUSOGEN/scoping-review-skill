@@ -18,6 +18,29 @@
 - 检查 unsupported claims 和 over-interpretation
 - 根据导师或 reviewer feedback 修改文章
 - 输出 ACM / Overleaf-ready LaTeX
+- **自动去重**：上传多个数据库导出文件，Claude 直接帮你合并去重
+- **自动校验 PRISMA 数字**：告诉 Claude 你的筛选数字，自动检查一致性并生成 LaTeX 流程图
+
+## 自动脚本功能
+
+这个 skill 包含两个 Python 脚本，**Claude 会自动调用**，不需要你手动运行任何命令。
+
+### deduplicate.py — 多数据库去重
+
+**触发方式**：把 ACM、Scopus、Google Scholar 等数据库导出的 CSV 或 Excel 文件上传给 Claude，说"帮我去重"，Claude 会自动运行脚本并返回结果。
+
+支持格式：`.csv` / `.xlsx`
+支持来源：任意数量的数据库，列名自动识别（Title/DOI/Year 等变体均可）
+输出：去重后的合并文件 + 报告（每个库多少条、去掉多少重复、剩余多少唯一记录）
+
+### prisma_flow.py — PRISMA 校验与流程图
+
+**触发方式**：告诉 Claude 你的筛选数字（Round 1 多少条、snowballing 多少条、最终多少篇），Claude 自动校验数字是否一致，并生成可直接贴入 Overleaf 的 LaTeX tikz 流程图。
+
+输入：各阶段筛选数字（可以直接说，不需要格式）
+输出：
+- 校验报告（有没有数字对不上）
+- PRISMA 流程图 `.tex` 文件（粘贴进 Overleaf 即可渲染）
 
 ## 设计原则
 
@@ -56,6 +79,8 @@
 - supervisor revision task
 - ACM / CHI / IMWUT conference manuscript preparation
 - LaTeX / Overleaf conversion
+- 多数据库记录去重
+- PRISMA 流程图生成
 
 ## 文件结构
 
@@ -76,12 +101,12 @@ scoping-review-skill/
 │   ├── methods-section-template.md      # Methods 章节完整模板（含三阶段筛选）
 │   └── results-section-example.md       # Results 章节示例（含正确/错误对照）
 └── scripts/
-    ├── deduplicate.py                   # 多数据库去重工具（CSV/Excel 输入输出）
-    ├── prisma_flow.py                   # PRISMA 数字校验 + LaTeX tikz 流程图生成
-    └── requirements.txt                 # Python 依赖：pandas, openpyxl, rapidfuzz
+    ├── deduplicate.py                   # 多数据库去重（Claude 自动调用）
+    ├── prisma_flow.py                   # PRISMA 校验 + LaTeX tikz 流程图（Claude 自动调用）
+    └── requirements.txt                 # Python 依赖（Claude 安装时自动处理）
 ```
 
-## 脚本使用
+## 如果你想本地手动跑脚本
 
 安装依赖：
 
@@ -89,62 +114,26 @@ scoping-review-skill/
 pip install -r scripts/requirements.txt
 ```
 
-### deduplicate.py — 多数据库去重
-
+去重：
 ```bash
-# 基本用法
 python scripts/deduplicate.py \
   --inputs acm.csv scopus.csv scholar.csv \
   --sources ACM Scopus Scholar \
-  --output deduped.csv \
-  --report
-
-# Excel 输入输出
-python scripts/deduplicate.py \
-  --inputs acm.xlsx scopus.xlsx \
-  --output deduped.xlsx --report
-
-# 同时保存被去掉的重复记录
-python scripts/deduplicate.py \
-  --inputs acm.csv scopus.csv scholar.csv \
-  --output deduped.csv \
-  --keep-duplicates-file duplicates.csv --report
+  --output deduped.csv --report
 ```
 
-输入文件需要有 title 列（自动识别 `Title`/`Paper Title` 等变体），DOI 和 Year 列可选但有助于提升去重准确性。
-
-### prisma_flow.py — PRISMA 校验与 LaTeX 生成
-
+PRISMA 校验：
 ```bash
-# 校验数字（不生成 LaTeX）
 python scripts/prisma_flow.py \
   --db-acm 87 --db-scopus 143 --db-scholar 82 \
   --r1-total 248 --r1-excluded 214 \
   --snowball-candidates 24 --snowball-excluded 11 \
-  --r2-excluded 7 \
-  --r2-exclusion-reasons "Wrong domain:3,No full text:2,Not HCI:2" \
-  --final 40 --validate-only
-
-# 生成 LaTeX tikz 流程图
-python scripts/prisma_flow.py \
-  --db-acm 87 --db-scopus 143 --db-scholar 82 \
-  --r1-total 248 --r1-excluded 214 \
-  --snowball-candidates 24 --snowball-excluded 11 \
-  --r2-excluded 7 \
-  --r2-exclusion-reasons "Wrong domain:3,No full text:2,Not HCI:2" \
-  --final 40 \
+  --r2-excluded 7 --final 40 \
   --output prisma_flow.tex
-
-# 从 charting 表格推断最终数字
-python scripts/prisma_flow.py \
-  --charting charting_table.xlsx \
-  --r1-total 248 --r1-excluded 214 \
-  --snowball-candidates 24 --snowball-excluded 11 \
-  --r2-excluded 7 --summary
 ```
 
-生成的 `.tex` 文件可直接复制到 Overleaf，需要 `tikz` 和 `arrows.meta` 库（ACM 模板默认包含）。
+生成的 `.tex` 文件可直接粘贴到 Overleaf，需要 `tikz` 和 `arrows.meta` 库（ACM 模板默认包含）。
 
 ## 版本
 
-v2.0.0 — 新增 `review-framework.md`、`evtol-uam-context.md`，补全三阶段筛选流程，更新所有 examples，修正文件引用。
+v2.1.0 — 新增脚本自动执行逻辑（`deduplicate.py` 和 `prisma_flow.py` 由 Claude 自动调用），更新 README 说明。
