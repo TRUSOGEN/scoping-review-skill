@@ -18,29 +18,26 @@
 - 检查 unsupported claims 和 over-interpretation
 - 根据导师或 reviewer feedback 修改文章
 - 输出 ACM / Overleaf-ready LaTeX
-- **自动去重**：上传多个数据库导出文件，Claude 直接帮你合并去重
-- **自动校验 PRISMA 数字**：告诉 Claude 你的筛选数字，自动检查一致性并生成 LaTeX 流程图
+- **自动去重**：上传多个数据库导出文件，自动合并去重
+- **自动校验 PRISMA 数字**：输入筛选数字，自动检查一致性并生成 LaTeX 流程图
 
 ## 自动脚本功能
 
-这个 skill 包含两个 Python 脚本，支持两种调用方式：
-
-- **Claude 网页版**：自动在云端执行，无需本地 Python 环境，上传文件或说出数字即可。
-- **Claude Code / Codex**：脚本在本地执行，需提前安装依赖（见下方"本地手动跑"一节）。
+这个 skill 包含两个 Python 脚本，安装 skill 后在 claude.ai 和 Claude Code 中均可自动调用，无需手动运行任何命令。
 
 ### deduplicate.py — 多数据库去重
 
-**触发方式**：把 ACM、Scopus、Google Scholar 等数据库导出的 CSV 或 Excel 文件上传给 Claude（网页版），说"帮我去重"，Claude 会在云端自动运行脚本并返回结果；在 Claude Code 中同样支持，脚本在本地执行。
+**触发方式**：把 ACM、Scopus、Google Scholar 等数据库导出的 CSV 或 Excel 文件上传，说"帮我去重"，脚本自动运行并返回结果。
 
 支持格式：`.csv` / `.xlsx`
-支持来源：任意数量的数据库，列名自动识别（Title/DOI/Year 等变体均可）
+支持来源：任意数量的数据库，列名自动识别（Title / DOI / Year 等变体均可）
 输出：去重后的合并文件 + 报告（每个库多少条、去掉多少重复、剩余多少唯一记录）
 
 ### prisma_flow.py — PRISMA 校验与流程图
 
-**触发方式**：告诉 Claude（网页版或 Claude Code）你的筛选数字（Round 1 多少条、snowballing 多少条、最终多少篇），Claude 自动校验数字是否一致，并生成可直接贴入 Overleaf 的 LaTeX tikz 流程图。
+**触发方式**：提供筛选数字（Round 1 多少条、snowballing 多少条、最终多少篇），脚本自动校验数字是否一致，并生成可直接贴入 Overleaf 的 LaTeX tikz 流程图。
 
-输入：各阶段筛选数字（可以直接说，不需要格式）
+输入：各阶段筛选数字（直接说即可，不需要特定格式）
 输出：
 - 校验报告（有没有数字对不上）
 - PRISMA 流程图 `.tex` 文件（粘贴进 Overleaf 即可渲染）
@@ -104,39 +101,13 @@ scoping-review-skill/
 │   ├── methods-section-template.md      # Methods 章节完整模板（含三阶段筛选）
 │   └── results-section-example.md       # Results 章节示例（含正确/错误对照）
 └── scripts/
-    ├── deduplicate.py                   # 多数据库去重（Claude 自动调用）
-    ├── prisma_flow.py                   # PRISMA 校验 + LaTeX tikz 流程图（Claude 自动调用）
-    └── requirements.txt                 # Python 依赖（Claude 安装时自动处理）
+    ├── deduplicate.py                   # 多数据库去重（支持自动调用）
+    ├── prisma_flow.py                   # PRISMA 校验 + LaTeX tikz 流程图（支持自动调用）
+    └── requirements.txt                 # Python 依赖：pandas, openpyxl, rapidfuzz
 ```
 
-## 如果你想本地手动跑脚本
-
-安装依赖：
-
-```bash
-pip install -r scripts/requirements.txt
-```
-
-去重：
-```bash
-python scripts/deduplicate.py \
-  --inputs acm.csv scopus.csv scholar.csv \
-  --sources ACM Scopus Scholar \
-  --output deduped.csv --report
-```
-
-PRISMA 校验：
-```bash
-python scripts/prisma_flow.py \
-  --db-acm 87 --db-scopus 143 --db-scholar 82 \
-  --r1-total 248 --r1-excluded 214 \
-  --snowball-candidates 24 --snowball-excluded 11 \
-  --r2-excluded 7 --final 40 \
-  --output prisma_flow.tex
-```
-
-生成的 `.tex` 文件可直接粘贴到 Overleaf，需要 `tikz` 和 `arrows.meta` 库（ACM 模板默认包含）。
+> 脚本支持命令行直接调用，参数说明见各脚本文件顶部注释。
 
 ## 版本
 
-v2.1.0 — 新增脚本自动执行逻辑（`deduplicate.py` 和 `prisma_flow.py` 由 Claude 自动调用），更新 README 说明。
+v2.1.0 — 新增 `scripts/deduplicate.py` 和 `scripts/prisma_flow.py`，支持自动调用；补全三阶段筛选流程文档；新增 `review-framework.md` 和 `evtol-uam-context.md`。
