@@ -20,6 +20,7 @@
 - 输出 ACM / Overleaf-ready LaTeX
 - **自动去重**：上传多个数据库导出文件，自动合并去重
 - **自动校验 PRISMA 数字**：输入筛选数字，自动检查一致性并生成 LaTeX 流程图
+- **投稿检查**：针对 CHI / IMWUT 投稿要求逐项核查
 
 ## 自动脚本功能
 
@@ -96,18 +97,25 @@ scoping-review-skill/
 │   ├── supervisor-feedback-rules.md     # 根据导师意见修改的策略
 │   ├── evtol-uam-context.md             # eVTOL/UAM 领域专用 context（核心领域文件）
 │   ├── domain-context-template.md       # 通用领域配置模板（用于非 eVTOL 场景）
-│   └── phrasebank-scoping-review.md     # 学术表达短语库
+│   ├── phrasebank-scoping-review.md     # 学术表达短语库
+│   ├── rq-to-charting-mapping.md        # RQ 与 charting 字段对应关系
+│   └── submission-checklist.md          # CHI / IMWUT 投稿检查清单
 ├── examples/
 │   ├── methods-section-template.md      # Methods 章节完整模板（含三阶段筛选）
 │   └── results-section-example.md       # Results 章节示例（含正确/错误对照）
-└── scripts/
-    ├── deduplicate.py                   # 多数据库去重（支持自动调用）
-    ├── prisma_flow.py                   # PRISMA 校验 + LaTeX tikz 流程图（支持自动调用）
-    └── requirements.txt                 # Python 依赖：pandas, openpyxl, rapidfuzz
+├── evals/
+│   └── evals.json                       # 测试 prompt 集，用于 skill creator 评估触发准确率
+├── scripts/
+│   ├── deduplicate.py                   # 多数据库去重（支持自动调用）
+│   ├── prisma_flow.py                   # PRISMA 校验 + LaTeX tikz 流程图（支持自动调用）
+│   └── requirements.txt                 # Python 依赖：pandas, openpyxl, rapidfuzz
+└── .github/
+    └── workflows/
+        └── update-star-history.yml      # 每周自动更新 star history 图表
 ```
 
 > 脚本支持命令行直接调用，参数说明见各脚本文件顶部注释。
 
 ## 版本
 
-v2.1.0 — 新增 `scripts/deduplicate.py` 和 `scripts/prisma_flow.py`，支持自动调用；补全三阶段筛选流程文档；新增 `review-framework.md` 和 `evtol-uam-context.md`。
+v2.2.0 — 新增 `evals/evals.json`（7个测试用例含 assertions）；新增 `.github/workflows/update-star-history.yml`；新增 `references/rq-to-charting-mapping.md` 和 `references/submission-checklist.md`（CHI / IMWUT）；SKILL.md 文件引用表同步更新。

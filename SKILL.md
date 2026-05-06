@@ -1,7 +1,7 @@
 ---
 name: scoping-review
 description: Plan, diagnose, write, and revise academic scoping reviews for HCI, interaction design, eVTOL/UAM passenger communication, spatial audio, auditory display, multimodal interfaces, and automation transparency research. Use this skill when the user asks to refine research questions, design search strategies, define inclusion/exclusion criteria, analyze data charting tables, write Methods/Results/Discussion sections, produce RQ-based synthesis, respond to supervisor feedback, or convert review writing into ACM/Overleaf LaTeX. Also use this skill for PRISMA-style reporting, snowballing procedures, screening round documentation, and any scoping review pipeline task. The skill prioritizes evidence discipline, charted-data grounding, PRISMA-style reporting clarity, and separation between descriptive Results and interpretive Discussion.
-version: 2.1.0
+version: 2.2.0
 author: Egon Wu
 ---
 
@@ -49,6 +49,8 @@ The skill helps with:
 | `references/evtol-uam-context.md` | Connecting findings to eVTOL/UAM passenger communication, spatial audio, or in-cabin HMI |
 | `references/phrasebank-scoping-review.md` | Improving academic phrasing without adding unsupported claims |
 | `references/domain-context-template.md` | Adapting review logic to a new topic outside eVTOL/UAM |
+| `references/rq-to-charting-mapping.md` | Checking which charting fields map to which RQ, or writing RQ-based Results |
+| `references/submission-checklist.md` | Preparing manuscript for CHI or IMWUT submission |
 | `examples/methods-section-template.md` | Writing or checking a Methods section |
 | `examples/results-section-example.md` | Checking Results section style and evidence discipline |
 

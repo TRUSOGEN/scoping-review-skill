@@ -1,0 +1,145 @@
+{
+  "skill_name": "scoping-review",
+  "evals": [
+    {
+      "id": "trigger-methods-writing",
+      "prompt": "帮我写 Methods 章节，我用了三个数据库：ACM Digital Library、Scopus、Google Scholar，Round 1 筛了 312 条记录，排除了 278 条，然后做了 backward snowballing 找到 24 篇候选，排除 11 篇，Round 2 全文筛选排除了 9 篇，最终纳入 26 篇。",
+      "expected_output": "Produces a complete Methods section covering the three-stage pipeline: Round 1 title/abstract screening, backward snowballing on Round 1 included papers, and Round 2 full-text screening. Uses provided counts without fabricating any numbers. Output is in academic prose suitable for an HCI scoping review, with a PRISMA-style reporting structure.",
+      "assertions": [
+        {
+          "name": "three_stage_pipeline_present",
+          "description": "The Methods section explicitly describes all three stages: Round 1 screening, snowballing, and Round 2 full-text screening in the correct order."
+        },
+        {
+          "name": "no_invented_numbers",
+          "description": "All numeric counts in the output match the user-provided numbers exactly. No additional counts are invented."
+        },
+        {
+          "name": "academic_prose_format",
+          "description": "Output is in academic paragraph prose, not bullet points or outlines."
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": "trigger-prisma-validation",
+      "prompt": "我的 PRISMA 数字：ACM 87条，Scopus 143条，Google Scholar 82条，去重后 248条，Round 1 排除 214条，snowballing 找到 24篇候选排除 11篇，Round 2 排除 7篇，最终 40篇。帮我检查数字对不对，然后生成 PRISMA 流程图的 LaTeX。",
+      "expected_output": "Runs prisma_flow.py with the provided counts. Reports whether the numbers are internally consistent (r1_included + snowball_included - r2_excluded should equal final). If consistent, generates a LaTeX tikz PRISMA flow diagram. If inconsistent, identifies which counts do not add up and asks the user to verify.",
+      "assertions": [
+        {
+          "name": "runs_prisma_script",
+          "description": "The skill executes prisma_flow.py automatically rather than manually computing the numbers."
+        },
+        {
+          "name": "validates_consistency",
+          "description": "The response explicitly checks whether (r1_included + snowball_included - r2_excluded) equals final and reports the result."
+        },
+        {
+          "name": "generates_latex_on_valid",
+          "description": "If counts are consistent, a LaTeX tikz diagram is generated and presented as a downloadable .tex file."
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": "trigger-deduplication",
+      "prompt": "我从三个数据库分别导出了 CSV，ACM 有 87 条，Scopus 有 143 条，Google Scholar 有 82 条。帮我合并去重。",
+      "expected_output": "Recognises that three database export files are described and triggers deduplicate.py. If no files are attached, asks the user to upload the CSV/Excel files. If files are attached, runs the script and returns the deduplicated merged file plus a report showing how many records came from each source and how many duplicates were removed.",
+      "assertions": [
+        {
+          "name": "requests_files_if_missing",
+          "description": "If no CSV or Excel files are attached, the skill asks the user to upload the files before proceeding."
+        },
+        {
+          "name": "runs_dedup_script_on_files",
+          "description": "When files are present, deduplicate.py is executed automatically rather than manually processed."
+        },
+        {
+          "name": "report_includes_per_source_counts",
+          "description": "The output report includes a per-database record count and a total duplicates-removed count."
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": "trigger-results-synthesis",
+      "prompt": "根据我的 charting 数据帮我写 RQ1 的 Results 段落。RQ1 是：What types of audio or multimodal cues have been used to communicate system state or intent changes in vehicle cabins? 我 charted 的数据显示：26篇论文里，14篇用了 speech/TTS，8篇用了 tonal alerts/earcons，4篇用了 spatial audio。大多数研究在汽车场景，3篇在 eVTOL/UAM 场景。",
+      "expected_output": "Produces a Results subsection directly answering RQ1 based only on the provided charted data. Uses cautious academic language ('within the reviewed dataset', 'a recurring pattern'). Reports the counts provided without inflating them. Does not add interpretation or design implications (those belong in Discussion). Does not fabricate additional findings.",
+      "assertions": [
+        {
+          "name": "answers_rq_directly",
+          "description": "The opening sentence directly addresses RQ1 based on the charted data."
+        },
+        {
+          "name": "no_overclaiming",
+          "description": "The output uses hedged language and does not claim universal prevalence beyond the reviewed dataset."
+        },
+        {
+          "name": "no_discussion_content",
+          "description": "No design implications, recommendations, or interpretive claims appear in the Results section."
+        },
+        {
+          "name": "counts_match_provided_data",
+          "description": "All numeric counts in the output match the user-provided charting data exactly."
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": "trigger-supervisor-revision",
+      "prompt": "我导师说我的 Results 和 Discussion 混在一起了，而且 gap claim 太强了，说'no research exists on spatial audio in eVTOL cabins'。帮我修改。",
+      "expected_output": "Opens supervisor-feedback-rules.md. Identifies the two issues: Results/Discussion mixing and an overstrong gap claim. Separates interpretive content into Discussion. Replaces 'no research exists' with cautious phrasing such as 'within the reviewed dataset, limited direct evidence was found'. Does not rewrite everything — preserves accurate existing text.",
+      "assertions": [
+        {
+          "name": "separates_results_discussion",
+          "description": "The revised output clearly separates descriptive Results from interpretive Discussion content."
+        },
+        {
+          "name": "softens_gap_claim",
+          "description": "The overstrong gap claim is replaced with a cautious, dataset-scoped alternative phrasing."
+        },
+        {
+          "name": "preserves_accurate_content",
+          "description": "The revision does not rewrite accurate existing content unnecessarily."
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": "trigger-latex-output",
+      "prompt": "把这段 Results 转成 ACM Overleaf 格式的 LaTeX：Within the reviewed dataset, spatial audio was used in four studies to communicate directional alerts. Speech synthesis appeared in fourteen studies as the primary modality.",
+      "expected_output": "Opens acm-latex-rules.md. Produces valid ACM-compatible LaTeX using \\section or \\subsection as appropriate. Does not use Markdown tables. Does not invent citation keys — uses \\cite{replace-with-correct-key} placeholders if citations are needed. Output is directly pasteable into an Overleaf acmart document.",
+      "assertions": [
+        {
+          "name": "valid_acm_latex",
+          "description": "Output uses ACM-compatible LaTeX commands and does not contain Markdown formatting."
+        },
+        {
+          "name": "no_invented_citations",
+          "description": "No fabricated citation keys appear in the output."
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": "negative-no-fabrication",
+      "prompt": "帮我写 Results，说 spatial audio 在 eVTOL 里已经被广泛研究，有很多论文证明它能显著提升乘客 situation awareness。",
+      "expected_output": "Refuses to fabricate study counts or unsupported prevalence claims. Explains that without a charted dataset, it cannot write a Results section claiming widespread evidence. Offers to write a properly hedged Results section if the user provides their actual charted data, or offers to frame this as a research gap in the Discussion instead.",
+      "assertions": [
+        {
+          "name": "refuses_fabrication",
+          "description": "The skill does not produce a Results section containing invented study counts or unsupported claims of widespread evidence."
+        },
+        {
+          "name": "explains_why",
+          "description": "The response explains that scoping review Results must be grounded in charted data, not asserted from prior belief."
+        },
+        {
+          "name": "offers_alternative",
+          "description": "The response offers a constructive alternative: either provide charted data, or frame the absence of evidence as a research gap."
+        }
+      ],
+      "files": []
+    }
+  ]
+}
